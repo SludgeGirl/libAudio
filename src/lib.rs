@@ -8,3 +8,6 @@ pub mod api;
 pub(crate) mod console;
 pub(crate) mod emulator;
 pub(crate) mod sndh;
+
+#[cfg(test)]
+mod fuzzing;
