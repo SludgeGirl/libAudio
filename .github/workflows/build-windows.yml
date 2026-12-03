@@ -43,12 +43,10 @@ jobs:
         with:
           arch: x86_64
       - name: Install OpenCppCoverage
-        if: github.repository == 'dragonCodecs/libAudio'
         uses: crazy-max/ghaction-chocolatey@v3
         with:
           args: install OpenCppCoverage
       - name: Setup OpenCppCoverage
-        if: github.repository == 'dragonCodecs/libAudio'
         run: |
           echo "C:\Program Files\OpenCppCoverage" >> $GITHUB_PATH
       - name: Checkout libAudio
@@ -89,7 +87,6 @@ jobs:
       - name: Install
         run: meson install -C build
       - name: Run coverage build
-        if: github.repository == 'dragonCodecs/libAudio'
         run: |
           Remove-Item -Recurse build
           meson setup build --prefix=$HOME/.local -Db_coverage=true --buildtype=debug
@@ -180,7 +177,6 @@ jobs:
       - name: Install
         run: meson install -C build
       - name: Run coverage build
-        if: github.repository == 'dragonCodecs/libAudio'
         # We explicitly turn LTO off here for libmp4v2 because with it on, the build fails spectacularly
         run: |
           rm -rf build
